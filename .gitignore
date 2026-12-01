@@ -1,0 +1,6 @@
+/build*/
+/out/
+/.vs/
+*.user
+/Laptop-Custom-*-x64.zip
+/test-profile-*/
