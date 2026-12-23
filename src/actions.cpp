@@ -61,8 +61,12 @@ wstring resolve(const wstring& id) {
     if (id==L"documents") return known(FOLDERID_Documents);
     if (id==L"projects") {
         const auto root=known(FOLDERID_Profile);
-        for (auto& name : {L"\\Program Vickss",L"\\Projects"})
-            if (present(root+name)) return root+name;
+        if (!root.empty()) {
+            const auto projects=root+L"\\Projects";
+            const DWORD attributes=GetFileAttributesW(projects.c_str());
+            if (attributes!=INVALID_FILE_ATTRIBUTES && (attributes&FILE_ATTRIBUTE_DIRECTORY))
+                return projects;
+        }
         return known(FOLDERID_Documents);
     }
     if (id==L"screenshots") {
