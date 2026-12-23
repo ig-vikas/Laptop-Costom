@@ -31,6 +31,10 @@ Pick a theme under **Themes → Apply**. You can change its eight colors and imp
 
 Drag a slider or click its track to change the level. Brightness uses the levels supported by the active laptop display. Windows may ask for permission to change radio states. If the system can't provide a control directly, select **Settings** in that wedge to open the corresponding Windows page.
 
+![The Straw Hat Device menu open in the lower-left corner of a Windows desktop with a Black Panther wallpaper](docs/images/desktop.png)
+
+*The Device menu on the Windows desktop with the Straw Hat theme enabled.*
+
 ## Get it running
 
 **Requirements** · Windows 10 or 11 (x64), Visual Studio 2022 with **Desktop development with C++**, a Windows SDK with C++/WinRT, Git, and CMake 3.21 or newer.
@@ -59,7 +63,7 @@ Move away or press **Esc** to dismiss the open menu. Turn off **Enable radial me
 - **Choose apps and actions.** Use **Add app** or **Replace app** to search installed apps. A wedge can also open a file, folder, or website, send a key combination, or run a built-in Windows action.
 - **Create a mode.** Choose **Modes → New mode**. Add your steps, arrange them in order, then choose **Use mode → Apply**.
 - **Tune the launcher.** Adjust its size, position, hover delay, and animations in **Layout** and **Behavior**. Each tab has its own reset button.
-- **Try and share a profile.** Use **Preview commands only** to explore the menu without running actions. Export or import a JSON profile under **Preferences**. Click **Apply** when you're happy with the preview.
+- **Save a profile.** Use **Preview commands only** to explore the menu without running actions. Export or import a JSON profile under **Preferences**. Click **Apply** when you're happy with the preview.
 
 ## Build and test
 
@@ -87,7 +91,7 @@ try {
 
 The test briefly shows the desktop, checks that the radial menu stays off other apps, and restores the previous windows. It uses a temporary profile.
 
-Your own settings live at <code>%LOCALAPPDATA%\Laptop Custom\settings.json</code>. The **Start at sign-in when enabled** option is under **Preferences**.
+Settings and custom folder shortcuts are saved in your local Windows profile. The built-in folder shortcuts resolve against the current Windows account. Keep personal profile exports on your device, since they can include file and folder paths you selected. The **Start at sign-in when enabled** option is under **Preferences**.
 
 </details>
 
