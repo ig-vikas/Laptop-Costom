@@ -4,7 +4,7 @@
 
 Laptop Custom puts your apps, folders, shortcuts, and laptop controls in a **radial menu on the Windows desktop**. Hover over the icon to open the menu, then move through its categories to reach a command. The menu collapses and hides when you switch to another app.
 
-[Get it running](#get-it-running) · [Explore the themes](#themes) · [Make it yours](#make-it-yours) · [Build and test](#build-and-test)
+[Get it running](#get-it-running) · [Explore the themes](#themes) · [Make it yours](#make-it-yours) · [Performance](#performance) · [Build and test](#build-and-test)
 
 ## What you can do
 
@@ -65,9 +65,25 @@ Move away or press **Esc** to dismiss the open menu. Turn off **Enable radial me
 - **Tune the launcher.** Adjust its size, position, hover delay, and animations in **Layout** and **Behavior**. Each tab has its own reset button.
 - **Save a profile.** Use **Preview commands only** to explore the menu without running actions. Export or import a JSON profile under **Preferences**. Click **Apply** when you're happy with the preview.
 
-## Build and test
+## Performance
 
-The app uses **native C++ and Win32**, with **Direct2D and DirectWrite** for drawing. At rest, the launcher draws a cached icon. It loads the Straw Hat artwork for the open fan or editor preview and refreshes device state while the relevant controls are visible.
+Laptop Custom **1.3.0** used **24.3 MiB total resident RAM** in three idle samples on Windows 11 (build 26300), with the Straw Hat theme enabled, the menu collapsed, and settings closed.
+
+| Memory counter | Idle reading |
+| :--- | ---: |
+| Total working set (private and shared RAM) | 24.3 MiB |
+| Private working set (RAM exclusive to Laptop Custom) | 3.1 MiB |
+| Private committed memory | 4.5 MiB |
+
+These readings come from one laptop. Memory use varies with Windows, the active theme, and whether the menu or editor is open.
+
+- **Native rendering.** A single Win32 process uses Direct2D and DirectWrite for the menu and settings.
+- **Cached icon.** The collapsed launcher reuses a small bitmap. The expanded menu allocates its drawing surface and loads theme artwork on demand, then releases those resources when it closes.
+- **Event-driven idle.** The launcher waits for Windows input and window events. It stops its animation timer when a transition finishes.
+- **On-demand device updates.** Device controls refresh while their wedges are visible, and rapid slider changes are combined before reaching the hardware.
+- **Complete shutdown.** Turn the radial menu off and close settings to exit the launcher process.
+
+## Build and test
 
 ```powershell
 ctest --test-dir build -C Release --output-on-failure
