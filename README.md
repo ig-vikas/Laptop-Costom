@@ -1,40 +1,96 @@
 # Laptop Custom
 
-Open **Laptop Custom.exe** and turn on **Enable radial menu**. Close settings, press **Win+D**, and hover over the center icon above the bottom-left corner of the primary desktop. Move onto a category, then click an outer command. Move away or press Esc to dismiss the fan. Right-click the center or click the tray icon to open settings again.
+![Laptop Custom for Windows, showing the Straw Hat radial menu](docs/images/hero.png)
 
-With the menu enabled, closing settings leaves one launcher process. Switching to another app hides the launcher and collapses the fan. With the menu off, closing settings exits the process. **Exit for this session** in the tray menu closes the launcher and preserves your enable preference.
+Laptop Custom puts your apps, folders, shortcuts, and laptop controls in a **radial menu on the Windows desktop**. Hover over the icon to open the menu, then move through its categories to reach a command. The menu collapses and hides when you switch to another app.
 
-## Themes and editing
+[Get it running](#get-it-running) · [Explore the themes](#themes) · [Make it yours](#make-it-yours) · [Build and test](#build-and-test)
 
-**Device controls.** Hover over **Device** to see the laptop's current settings. Drag **Volume** or **Brightness** along its track, or click a point on the track to jump to that percentage. Volume follows the default multimedia output. Brightness controls the active laptop panel and uses the levels its driver supports. Click **Bluetooth** or **Wi-Fi** to switch the radio on or off. **Switching** means Windows is processing the request. Windows may ask for radio access on first use. If a control shows **Settings**, click it to open its Windows settings page. Turning Wi-Fi off disconnects the current Wi-Fi connection.
+## What you can do
 
-The Device wedges follow their built-in actions when renamed or reordered. **Sound output** still opens Sound settings. The editor preview shows sample levels. With **Preferences → Preview commands only** enabled, the desktop sliders and buttons can be tried without changing the laptop. Device state refreshes only while a category containing these controls is open.
+| Menu | What opens |
+| :--- | :--- |
+| **Apps** | Launch your default browser or apps you add from the installed-app picker. |
+| **Files** | Jump to Downloads, Documents, or a folder you choose. |
+| **Windows** | Open Task Manager, clipboard history, Task View, and other Windows controls. |
+| **Device** | Adjust volume and brightness, toggle Wi-Fi and Bluetooth, or open Sound settings. |
+| **Modes** | Start a routine with up to 12 actions. Open an editor, a project folder, and a reference page from one wedge. |
 
-In **Themes**, choose **Luffy / Straw Hat** or **Black Panther**, then **Apply**. Straw Hat unfolds into a painted island anchorage with Luffy aboard the Going Merry. Bamboo ribs cross the island and sea, handwritten paper labels identify commands, and a gold hat with a red ribbon sits at the hinge. The landscape loads only for an expanded fan or the editor preview. Black Panther pairs the supplied mask artwork with violet accents and dark panels. Each theme has eight editable colors and its own center icon. Importing an image stores a 160 × 160 thumbnail in your profile. The launcher draws a small cached icon while idle.
+## Themes
 
-In **Menu editor**, select a wedge or choose its name in the list. Change its label, icon, color, action, or shortcut hint. Add or remove wedges with the plus and minus buttons. Use the arrows or drag one wedge onto another on the same ring to change the order. Apps, Files, Windows, Device and Modes start with five commands each.
+![Straw Hat in warm gold and turquoise beside Black Panther in violet and charcoal](docs/images/themes.png)
 
-To choose another app by name, go to **Menu editor → Apps → Add app**. Search the Windows apps list, select a result, and click **Choose → Apply**. To change an existing wedge, select its command and use **Replace app**. **Browse for app** accepts a portable executable or shortcut. Each category supports up to eight commands.
+- **Straw Hat** pairs handwritten labels and an illustrated seascape with a gold hat at the center.
+- **Black Panther** uses violet accents, dark wedges, and a mask icon.
 
-Actions can open an app, file, folder, website or Windows feature, send a key combination, or run a sequence. Sequence entries use one action per line, up to twelve. In **Menu editor → Modes**, choose **New mode** or select an existing mode and choose **Edit mode**. Name the mode, use **Add step** to choose installed apps, files, folders, websites, Windows actions or key combinations, and arrange them with **Move up** or **Move down**. Click **Use mode**, then **Apply**. The step editor also supports replacing and removing individual steps. Custom steps accept forms such as `keys:Win+V`, `file:C:\Tools\Example.exe`, `folder:%USERPROFILE%\Downloads`, and `web:https://example.com`. Apps and protocols use the Windows associations on your laptop.
+Pick a theme under **Themes → Apply**. You can change its eight colors and import a center icon of your own.
 
-**Layout** and **Behavior** control size, spacing, offsets, label orientation, delays, and animation. **Preferences** offers command preview, optional startup at sign-in, profile import/export, and restore defaults. Each of the five tabs has a reset button at the top right. **Reset menu** restores the original categories and commands, including Apps and Modes. **Reset both themes** restores the colors and center icons for both themes and keeps your current theme selected. **Restore theme** resets only the selected theme. **Reset layout**, **Reset behavior**, and **Reset preferences** each restore the controls on their own tab. **Restore all defaults** in Preferences resets the full profile. These changes take effect with **Apply**. **Revert** discards all pending edits. The master enable switch saves immediately. Turning it off removes the app's optional sign-in entry.
+## Laptop controls
 
-Settings live in `%LOCALAPPDATA%\Laptop Custom\settings.json`. The app also reads the earlier one-switch profile. A failed save retains the previous file. Import stages a profile for review and preserves the local sign-in choice.
+![Device wedges showing Bluetooth off, Wi-Fi on, and sliders for brightness and volume](docs/images/device-controls.png)
+
+Drag a slider or click its track to change the level. Brightness uses the levels supported by the active laptop display. Windows may ask for permission to change radio states. If the system can't provide a control directly, select **Settings** in that wedge to open the corresponding Windows page.
+
+## Get it running
+
+**Requirements** · Windows 10 or 11 (x64), Visual Studio 2022 with **Desktop development with C++**, a Windows SDK with C++/WinRT, Git, and CMake 3.21 or newer.
+
+```powershell
+git clone https://github.com/ig-vikas/Laptop-Costom.git
+Set-Location Laptop-Costom
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release --parallel
+cmake --install build --config Release --prefix out
+& '.\out\Laptop Custom.exe'
+```
+
+1. Turn on **Enable radial menu** in the app.
+2. Close settings and press **Win+D** to show the desktop.
+3. Hover over the center icon at the bottom left. Move onto a category and click a command.
+4. Right-click the center icon or open the app from the system tray to edit your setup.
+
+Move away or press **Esc** to dismiss the open menu. Turn off **Enable radial menu** and close settings to exit the app. The tray also offers **Exit for this session**, which keeps your saved enable preference.
+
+## Make it yours
+
+![Laptop Custom’s Menu editor showing command fields, app picker buttons, and a live radial preview](docs/images/menu-editor.png)
+
+- **Edit the menu.** Select a wedge in the preview or pick it from the list. Edit its name, icon, color, shortcut hint, and action. Drag wedges on the same ring to reorder them.
+- **Choose apps and actions.** Use **Add app** or **Replace app** to search installed apps. A wedge can also open a file, folder, or website, send a key combination, or run a built-in Windows action.
+- **Create a mode.** Choose **Modes → New mode**. Add your steps, arrange them in order, then choose **Use mode → Apply**.
+- **Tune the launcher.** Adjust its size, position, hover delay, and animations in **Layout** and **Behavior**. Each tab has its own reset button.
+- **Try and share a profile.** Use **Preview commands only** to explore the menu without running actions. Export or import a JSON profile under **Preferences**. Click **Apply** when you're happy with the preview.
 
 ## Build and test
 
-Use Visual Studio 2022 with the C++ desktop tools, a Windows SDK with C++/WinRT and CMake. Build on x64 Windows with Explorer running for the live tests.
+The app uses **native C++ and Win32**, with **Direct2D and DirectWrite** for drawing. At rest, the launcher draws a cached icon. It loads the Straw Hat artwork for the open fan or editor preview and refreshes device state while the relevant controls are visible.
 
 ```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release --parallel
-ctest --test-dir build -C Release -V
-cmake --install build --config Release --prefix out
+ctest --test-dir build -C Release --output-on-failure
 ```
 
-From the build directory, run the live desktop-switch check below. It briefly shows the desktop and restores the previous windows, using a temporary profile. The optional `--pointer` test also moves the cursor.
+The suite covers [radial geometry and rendering](tests/radial.cpp) and [launcher lifecycle and settings](tests/lifecycle.cpp), including the app picker, custom modes, and tab resets.
+
+<details>
+<summary>Interactive desktop check and profile location</summary>
+
+Run this from the repository root in an unlocked Windows desktop session with Explorer running.
 
 ```powershell
-.\Release\LifecycleTests.exe ".\Release\Laptop Custom.exe" --switch
+Push-Location build
+try {
+    & '.\Release\LifecycleTests.exe' '.\Release\Laptop Custom.exe' --switch
+} finally {
+    Pop-Location
+}
 ```
+
+The test briefly shows the desktop, checks that the radial menu stays off other apps, and restores the previous windows. It uses a temporary profile.
+
+Your own settings live at <code>%LOCALAPPDATA%\Laptop Custom\settings.json</code>. The **Start at sign-in when enabled** option is under **Preferences**.
+
+</details>
+
+---
+
+*Straw Hat and Black Panther are unofficial fan themes. Laptop Custom is an independent project.*
